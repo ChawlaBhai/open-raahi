@@ -10,3 +10,5 @@ local.properties
 *.env
 keystore.properties
 .wrangler/
+tools/media/route.json
+__pycache__/
