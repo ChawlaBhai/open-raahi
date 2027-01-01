@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- Used for builds that go onto a real iPhone before Apple has approved the CarPlay
+	     entitlement. Empty on purpose: ride tracking, cards and trips need no special entitlement.
+	     Once Apple approves, point the iphoneos line in project.yml at Raahi.entitlements instead. -->
+</dict>
+</plist>

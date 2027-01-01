@@ -1,0 +1,5 @@
+<resources>
+    <string name="sc_dash">To the dash</string>
+    <string name="sc_ride">Start / pause ride</string>
+    <string name="sc_sos">SOS</string>
+</resources>

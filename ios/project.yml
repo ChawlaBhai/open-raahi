@@ -1,0 +1,68 @@
+# XcodeGen spec for Raahi on iOS. With Xcode and XcodeGen installed:
+#   cd ios && xcodegen generate && open Raahi.xcodeproj
+name: Raahi
+options:
+  bundleIdPrefix: app
+  deploymentTarget:
+    iOS: "17.0"
+  createIntermediateGroups: true
+  developmentLanguage: en
+
+packages:
+  RaahiCore:
+    path: RaahiCore
+
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    IPHONEOS_DEPLOYMENT_TARGET: "17.0"
+
+targets:
+  Raahi:
+    type: application
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources:
+      - path: Raahi
+        excludes:
+          - Info.plist
+          - "*.entitlements"
+      - path: Raahi/Info.plist
+        buildPhase: none
+      - path: Raahi/Raahi.entitlements
+        buildPhase: none
+      - path: Raahi/Raahi-Device.entitlements
+        buildPhase: none
+    dependencies:
+      - package: RaahiCore
+        product: RaahiCore
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.openraahi
+        PRODUCT_NAME: Raahi
+        INFOPLIST_FILE: Raahi/Info.plist
+        GENERATE_INFOPLIST_FILE: NO
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        TARGETED_DEVICE_FAMILY: "1"
+        SUPPORTS_MACCATALYST: NO
+        CODE_SIGN_STYLE: Automatic
+        # Set your Apple team here, or pick it in Xcode under Signing & Capabilities.
+        DEVELOPMENT_TEAM: ""
+        # Simulator: full entitlements, so the CarPlay window can be tried.
+        # Real iPhone: none, until Apple approves CarPlay for the account. After approval,
+        # change the iphoneos line to Raahi/Raahi.entitlements.
+        "CODE_SIGN_ENTITLEMENTS[sdk=iphonesimulator*]": Raahi/Raahi.entitlements
+        "CODE_SIGN_ENTITLEMENTS[sdk=iphoneos*]": Raahi/Raahi-Device.entitlements
+
+schemes:
+  Raahi:
+    build:
+      targets:
+        Raahi: all
+    run:
+      config: Debug
+    archive:
+      config: Release

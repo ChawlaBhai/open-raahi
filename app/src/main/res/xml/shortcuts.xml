@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut android:shortcutId="dash" android:enabled="true" android:icon="@mipmap/ic_launcher" android:shortcutShortLabel="@string/sc_dash">
+        <intent android:action="android.intent.action.VIEW" android:targetPackage="@string/app_id" android:targetClass="app.raahi.quick.QuickActivity"><extra android:name="do" android:value="dash" /></intent>
+    </shortcut>
+    <shortcut android:shortcutId="ride" android:enabled="true" android:icon="@mipmap/ic_launcher" android:shortcutShortLabel="@string/sc_ride">
+        <intent android:action="android.intent.action.VIEW" android:targetPackage="@string/app_id" android:targetClass="app.raahi.quick.QuickActivity"><extra android:name="do" android:value="ride" /></intent>
+    </shortcut>
+    <shortcut android:shortcutId="sos" android:enabled="true" android:icon="@mipmap/ic_launcher" android:shortcutShortLabel="@string/sc_sos">
+        <intent android:action="android.intent.action.VIEW" android:targetPackage="@string/app_id" android:targetClass="app.raahi.quick.QuickActivity"><extra android:name="do" android:value="sos" /></intent>
+    </shortcut>
+</shortcuts>

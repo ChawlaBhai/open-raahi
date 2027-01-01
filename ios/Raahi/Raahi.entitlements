@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- Granted by Apple on request, per developer account. A build signed for a real
+	     iPhone fails until it is in the provisioning profile, so this file is used for the Simulator,
+	     and for device builds only after Apple has approved it (see project.yml and README.md). -->
+
+	<!-- CarPlay, Driving Task category. Request: https://developer.apple.com/contact/carplay/ -->
+	<key>com.apple.developer.carplay-driving-task</key>
+	<true/>
+
+</dict>
+</plist>
