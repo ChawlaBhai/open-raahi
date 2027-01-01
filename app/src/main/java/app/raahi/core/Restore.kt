@@ -163,6 +163,8 @@ object Restore {
                     n == Backup.MANIFEST || n == Backup.PROFILE || n == Backup.PLACES -> File(stage, "meta/$n")
                     else -> File(stage, n)
                 }
+                // the names were judged above; this holds even if that ever misses one
+                if (!to.canonicalFile.toPath().startsWith(stage.canonicalFile.toPath())) throw Refused("That zip has a file that points outside the app's own folder, so it was refused. $NOTHING")
                 z.getInputStream(e).use { copyCapped(it, to, cap, spend) }
             }
         }

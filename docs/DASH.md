@@ -28,14 +28,16 @@ The maker's app was not taken apart for this project, and the repository holds n
 
 `DashTest` runs the whole handshake against a stand-in dash, on your computer.
 
-To see the picture, run the other stand-in and type `bench@<your computer's address>` as the dash's Wi-Fi name in the app:
+To see the picture, run the other stand-in and start an emulator. Type `bench@10.0.2.2` as the dash's Wi-Fi name in the app, after letting the answers in with `adb emu redir add udp:2002:2002`:
 
 ```bash
 python3 tools/fakedash.py /tmp/dash
 ffplay /tmp/dash/out.h264
 ```
 
-Write a code such as `0x13` into `/tmp/dash/press` to press the joystick. From an emulator the address is `bench@10.0.2.2`. Let the answers in first with `adb emu redir add udp:2002:2002`. If the phone cannot reach the computer over Wi-Fi, `tools/usbrelay/UsbRelay.java` carries the packets over USB.
+Write a code such as `0x13` into `/tmp/dash/press` to press the joystick.
+
+The stand-in listens only on your own computer. For a phone on the same Wi-Fi, add `--on` with the computer's address, and type `bench@` and that address in the app. If the phone cannot reach the computer over Wi-Fi, `tools/usbrelay/UsbRelay.java` carries the packets over USB.
 
 The stand-ins were written from the same description as the app. They prove that the two agree, not that every real dash does.
 

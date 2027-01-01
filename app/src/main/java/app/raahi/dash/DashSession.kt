@@ -204,6 +204,7 @@ class DashSession(private val cfg: DashConfig, private val hooks: DashHooks) {
         try {
             val pub = KeyFactory.getInstance("RSA").generatePublic(RSAPublicKeySpec(BigInteger(1, m), BigInteger(1, e)))
             rnd.nextBytes(aesKey)
+            // the dash takes this padding and no other. The phone only seals here and never opens, so it gives nobody an answer to learn from
             val sealed = Cipher.getInstance("RSA/ECB/PKCS1Padding").apply { init(Cipher.ENCRYPT_MODE, pub) }.doFinal(cfg.ssid.toByteArray(Charsets.UTF_8) + aesKey)
             keySent = true; ctl(K1G.e(0x08, 0x00, sealed))
         } catch (t: Throwable) { hooks.log("bad dash key: ${t.message}"); modulus = null; exponent = null }

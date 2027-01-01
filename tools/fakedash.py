@@ -1,10 +1,16 @@
 #!/usr/bin/env python3
-"""A stand-in Tripper Dash for the bench. In Raahi's Dash tab type bench@<this computer's address>.
-It answers the handshake, saves the video to out.h264 and sends joystick presses written to the
+"""A stand-in Tripper Dash for the bench: fakedash.py [folder] [--on ADDRESS] [--usb]
+An emulator reaches it at bench@10.0.2.2. For a phone on the same Wi-Fi, give this computer's own
+address with --on and type bench@<that address> in Raahi's Dash tab. It answers the handshake, saves the video to out.h264 and sends joystick presses written to the
 file 'press' (one hex code per line, e.g. 0x13)."""
-import os, socket, struct, subprocess, sys, time, select
+import argparse, os, socket, struct, subprocess, time, select
 
-out = sys.argv[1] if len(sys.argv) > 1 else "."
+args = argparse.ArgumentParser(description=__doc__)
+args.add_argument("folder", nargs="?", default=".")
+args.add_argument("--on", default="127.0.0.1", metavar="ADDRESS", help="this computer's address on the Wi-Fi; only this computer and its emulators can reach it otherwise")
+args.add_argument("--usb", action="store_true", help="packets come over USB, through UsbRelay")
+args = args.parse_args()
+out = args.folder
 os.makedirs(out, exist_ok=True)
 pem = os.path.join(out, "bench.pem")
 subprocess.run(["openssl", "genrsa", "-out", pem, "2048"], check=True, capture_output=True)
@@ -23,13 +29,13 @@ def entries(d):
 
 ctl = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
 vid = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
-if "--usb" not in sys.argv:
-    ctl.bind(("0.0.0.0", 2000)); vid.bind(("0.0.0.0", 5000)); vid.setsockopt(socket.SOL_SOCKET, socket.SO_RCVBUF, 4 << 20)
+if not args.usb:
+    ctl.bind((args.on, 2000)); vid.bind((args.on, 5000)); vid.setsockopt(socket.SOL_SOCKET, socket.SO_RCVBUF, 4 << 20)
 h264 = open(os.path.join(out, "out.h264"), "wb")
 phone = None; accepted = False; beat = 0; fu = None; nals = 0; last = 0
 press = os.path.join(out, "press")
 # Over USB (--usb): UsbRelay on the phone carries the packets here through "adb reverse tcp:12099 tcp:12099".
-usb = "--usb" in sys.argv
+usb = args.usb
 link = None; buf = b""
 if usb:
     srv = socket.socket(); srv.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1); srv.bind(("127.0.0.1", 12099)); srv.listen(1)
@@ -46,7 +52,7 @@ pressed_at = 0.0   # for timing: when the last press went out
 def video_packet(d):
     global fu, nals, pressed_at
     body = d[12:]
-    if not body: return
+    if len(body) < 2: return
     # still pictures encode to a few hundred bytes; the first big one after a press is the answer to it
     if pressed_at and (len(body) > 900 and body[0] & 0x1F != 0x07): say("answered in %d ms" % ((time.time() - pressed_at) * 1000)); pressed_at = 0.0
     if body[0] & 0x1F == 28:
